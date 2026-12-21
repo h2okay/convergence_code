@@ -1,0 +1,11 @@
+"trial","pattern","real","pseudo"
+"A","No episode at any delay",100,100
+"A","Observer closes more than 5 units",100,100
+"B","At least one episode",99,70
+"B","Target-led coverage exceeds the other two",95,51
+"B","Observer closes more than 5 units",100,83
+"C","Simultaneous coverage above 90%",100,0
+"C","Observer closes less than 1 unit (absolute)",100,18
+"D","Both led directions cover more than 20%",59,9
+"D","Decomposition: at least 3 of 4 lead blocks with the constructed sign",90,47
+"D","Decomposition: all 4 lead blocks with the constructed sign",44,14

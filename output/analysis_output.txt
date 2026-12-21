@@ -1,0 +1,111 @@
+
+
+##################  03_radius.R  ##################
+pseudo-dyads: 300 draws x 4 constellations, all pairs of time points
+ target_rec epsilon
+          2  0.8594
+          3  0.9742
+          4  1.0708
+          5  1.1570
+          6  1.2364
+
+output/radius_pseudo.txt: epsilon = 1.1570
+for comparison, the same rule on the four trials themselves: 0.9262
+
+
+##################  04_analysis.R  ##################
+radius epsilon = 1.1570 (pseudo-dyads) | D = 3 | tau = 10 | N = 380 | min episode = 20 | band = +-15 | window = +-90
+
+=== 1. coupling: maximum lagged cross-correlation (positive lag = observer later) ===
+trial                                         mean of both          valence          arousal
+Coupling without convergence   raw             0.98 at  29      0.97 at  30      0.99 at  28
+                               detrended       0.92 at  29      0.90 at  31      0.95 at  28
+Coupling and convergence       raw             0.98 at  29      0.98 at  28      0.99 at  30
+                               detrended       0.93 at  29      0.91 at  28      0.95 at  30
+Shared affect                  raw             1.00 at   0      1.00 at   0      1.00 at   0
+                               detrended       0.99 at   0      0.99 at   0      0.99 at   0
+Emotion co-sharing             raw             0.89 at -26      0.96 at  25      0.87 at -42
+                               detrended       0.18 at  28      0.55 at  26      0.37 at -52
+
+=== 2. congruence: episodes by direction (time points on the target's clock) ===
+
+-- Coupling without convergence : REC = 0.18% , N episodes = 0
+   target        none
+   simultaneous  none
+   observer      none
+
+-- Coupling and convergence : REC = 9.71% , N episodes = 220
+   target        n=140  coverage= 80.5%  M lag=  42  at t 45-288, 293-354
+   simultaneous  n= 46  coverage= 28.4%  M lag=   1  at t 46-76, 147-166, 312-368
+   observer      n= 34  coverage= 19.7%  M lag= -30  at t 46-68, 329-380
+
+-- Shared affect : REC = 12.34% , N episodes = 191
+   target        n= 67  coverage= 38.7%  M lag=  46  at t 22-44, 113-153, 282-364
+   simultaneous  n= 67  coverage=100.0%  M lag=   1  at t 1-380
+   observer      n= 57  coverage= 32.6%  M lag= -49  at t 174-212, 296-380
+
+-- Emotion co-sharing : REC = 11.79% , N episodes = 266
+   target        n= 67  coverage= 49.2%  M lag=  32  at t 1-45, 172-313
+   simultaneous  n=100  coverage= 63.7%  M lag=  -1  at t 1-50, 58-96, 180-220, 226-337
+   observer      n= 99  coverage= 63.9%  M lag= -40  at t 17-46, 61-209, 317-380
+
+=== 3. approach at the same moment: distance closed, counted outside the radius ===
+trial                           observer    target  % outside
+Coupling without convergence       10.73     -7.00     100.0%
+Coupling and convergence            8.05     -8.47      81.8%
+Shared affect                       0.00      0.00       0.0%
+Emotion co-sharing                 -0.80      1.08      57.8%
+positive = moved toward the other, negative = moved away; units of the embedded space
+
+=== 4. approach across delays: distance closed at selected delays, and the sign change ===
+trial                          delay         -60    -30    -15      0     15     30     45     60
+Coupling without convergence   observer    10.24  10.86  10.58  10.73  11.39  10.18   9.23   9.56
+                               target      -7.12  -6.26  -6.42  -7.00  -7.34  -5.87  -5.15  -6.25
+Coupling and convergence       observer     4.79   7.68   7.56   8.05  11.73  -0.50  -9.65  -7.28
+                               target      -4.20  -6.84  -7.36  -8.47 -11.67   0.23  10.05   6.90
+Shared affect                  observer     5.69   9.01  12.70   0.00 -11.47  -8.32  -7.04  -5.01
+                               target      -5.46  -8.28 -11.68   0.00  12.62   8.92   7.93   5.55
+Emotion co-sharing             observer     3.32   3.85  -3.05  -0.80   0.10  -3.45  -6.66  -6.44
+                               target      -3.36  -3.35   4.13   1.08   0.23   3.71   7.20   5.91
+
+delay at which the observer's part changes from closing to opening (NA: it does not)
+Coupling without convergence       NA   sign changes: 0
+Coupling and convergence         29.5   sign changes: 1
+Shared affect                      -1   sign changes: 3
+Emotion co-sharing              -21.5   sign changes: 3
+
+=== 5. trial D: contribution by designed block (observer minus target; + means the first partner is ahead) ===
+1-90     observer  -0.01  target   0.09  difference  -0.10  sign as built: no
+110-200  observer  -1.29  target   2.55  difference  -3.84  sign as built: yes
+220-310  observer   1.27  target  -0.53  difference   1.80  sign as built: yes
+330-379  observer  -0.37  target  -0.15  difference  -0.22  sign as built: yes
+
+
+##################  05_figure_trajectories.R  ##################
+fig/fig_trajectories.png written
+
+
+##################  06_figure_approaches.R  ##################
+fig/fig_approaches.png written
+
+
+##################  07_supplement_tables.R  ##################
+radius 1.1570  N 380
+
+writing to output/supp_csv/
+  S3_ami.csv (13 rows)
+  S4_fnn.csv (6 rows)
+  S5_embedding.csv (13 rows)
+  S6_radius.csv (5 rows)
+  S7_episodes.csv (12 rows)
+  S8_approaches.csv (4 rows)
+  S8_approaches_D.csv (4 rows)
+  S9_profile.csv (4 rows)
+  S1_S10_parameters.csv (21 rows)
+done
+
+
+##################  08_supplement_figures.R  ##################
+fig/fig_S_timecourses.png written
+fig/fig_S_schema.png written
+fig/fig_S_profile.png written

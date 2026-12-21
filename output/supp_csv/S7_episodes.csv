@@ -1,0 +1,13 @@
+"trial","direction","n","coverage","M_len","SD_len","Max_len","M_lag","M_dist","M_nadir","REC"
+"Coupling without convergence","target",0,0,NA,NA,NA,NA,NA,NA,0.18
+"Coupling without convergence","simultaneous",0,0,NA,NA,NA,NA,NA,NA,0.18
+"Coupling without convergence","observer",0,0,NA,NA,NA,NA,NA,NA,0.18
+"Coupling and convergence","target",140,80.5,43.1,35,215,42.3,0.88,0.65,9.71
+"Coupling and convergence","simultaneous",46,28.4,34.8,9.4,45,1.4,0.71,0.43,9.71
+"Coupling and convergence","observer",34,19.7,30.9,8.6,40,-30,0.89,0.68,9.71
+"Shared affect","target",67,38.7,36.8,21.2,77,45.9,0.85,0.63,12.34
+"Shared affect","simultaneous",67,100,143.7,135.8,380,0.8,0.6,0.46,12.34
+"Shared affect","observer",57,32.6,31.8,11.7,85,-48.5,0.86,0.59,12.34
+"Emotion co-sharing","target",67,49.2,67.3,40.4,136,32.5,0.73,0.48,11.79
+"Emotion co-sharing","simultaneous",100,63.7,41.4,20.5,93,-1.4,0.79,0.51,11.79
+"Emotion co-sharing","observer",99,63.9,51,22.6,99,-40.4,0.81,0.53,11.79

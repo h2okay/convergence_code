@@ -1,0 +1,57 @@
+"trial","pairing","indicator","median","q05","q95"
+"Coupling without convergence","real","n_episodes",0,0,0
+"Coupling without convergence","real","cov_target",0,0,0
+"Coupling without convergence","real","cov_simult",0,0,0
+"Coupling without convergence","real","cov_observer",0,0,0
+"Coupling without convergence","real","closed_observer",11.33,9.56,12.99
+"Coupling without convergence","real","closed_target",-7.85,-9.7,-5.78
+"Coupling without convergence","real","crossing",NA,NA,NA
+"Coupling and convergence","real","n_episodes",247.5,149.8,358
+"Coupling and convergence","real","cov_target",90.26,57.63,95.79
+"Coupling and convergence","real","cov_simult",43.29,13.12,70.59
+"Coupling and convergence","real","cov_observer",25.79,5.79,48.68
+"Coupling and convergence","real","closed_observer",7.02,3.55,9.93
+"Coupling and convergence","real","closed_target",-6.87,-10.29,-3.69
+"Coupling and convergence","real","crossing",30.5,26.5,34.5
+"Shared affect","real","n_episodes",234,138.9,330.05
+"Shared affect","real","cov_target",53.03,31.04,73.21
+"Shared affect","real","cov_simult",100,100,100
+"Shared affect","real","cov_observer",54.21,30.78,73.17
+"Shared affect","real","closed_observer",0,0,0
+"Shared affect","real","closed_target",0,0,0
+"Shared affect","real","crossing",0,-2,7.5
+"Emotion co-sharing","real","n_episodes",224.5,104.8,344.15
+"Emotion co-sharing","real","cov_target",45.39,13.14,70.3
+"Emotion co-sharing","real","cov_simult",39.74,12.87,70.53
+"Emotion co-sharing","real","cov_observer",45.53,9.11,72.93
+"Emotion co-sharing","real","closed_observer",0.35,-4.64,4.79
+"Emotion co-sharing","real","closed_target",0.17,-4.93,4.67
+"Emotion co-sharing","real","crossing",7,-32.5,32.55
+"Coupling without convergence","pseudo","n_episodes",0,0,0
+"Coupling without convergence","pseudo","cov_target",0,0,0
+"Coupling without convergence","pseudo","cov_simult",0,0,0
+"Coupling without convergence","pseudo","cov_observer",0,0,0
+"Coupling without convergence","pseudo","closed_observer",10.8,9.1,12.48
+"Coupling without convergence","pseudo","closed_target",-7.38,-9.3,-5.42
+"Coupling without convergence","pseudo","crossing",NA,NA,NA
+"Coupling and convergence","pseudo","n_episodes",152,7.9,297.1
+"Coupling and convergence","pseudo","cov_target",34.74,0,65.33
+"Coupling and convergence","pseudo","cov_simult",23.29,0,54.28
+"Coupling and convergence","pseudo","cov_observer",18.29,0,52.12
+"Coupling and convergence","pseudo","closed_observer",3.16,-4.64,7.2
+"Coupling and convergence","pseudo","closed_target",-3.71,-7.88,3.66
+"Coupling and convergence","pseudo","crossing",27.5,-53.05,80.35
+"Shared affect","pseudo","n_episodes",142,9.75,282.05
+"Shared affect","pseudo","cov_target",25.39,0,58.45
+"Shared affect","pseudo","cov_simult",23.03,0,57.89
+"Shared affect","pseudo","cov_observer",23.55,0,58.71
+"Shared affect","pseudo","closed_observer",-0.18,-7.25,6.14
+"Shared affect","pseudo","closed_target",-0.09,-7.09,6.45
+"Shared affect","pseudo","crossing",-1.5,-60.8,64.5
+"Emotion co-sharing","pseudo","n_episodes",134.5,12.95,271.1
+"Emotion co-sharing","pseudo","cov_target",22.11,0,61.33
+"Emotion co-sharing","pseudo","cov_simult",21.45,0,50.82
+"Emotion co-sharing","pseudo","cov_observer",21.18,0,59.47
+"Emotion co-sharing","pseudo","closed_observer",-0.34,-7.49,5.89
+"Emotion co-sharing","pseudo","closed_target",0.23,-6.74,6.02
+"Emotion co-sharing","pseudo","crossing",-3.5,-72.2,74.5
