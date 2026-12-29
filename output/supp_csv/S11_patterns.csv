@@ -3,12 +3,12 @@
 "A","Observer closes more than 5 units",100,100
 "A","Observer's part does not change sign across delays",100,100
 "B","At least one episode",100,97
-"B","Target-led coverage exceeds the other two",99,55
-"B","Observer closes more than 5 units",81,27
-"B","Observer's part changes sign at a delay of 25 to 35",94,10
+"B","Target-led coverage exceeds the other two",99,54
+"B","Observer closes more than 5 units",82,27
+"B","Observer's part changes sign at a delay of 25 to 35",93,10
 "C","Simultaneous coverage above 90%",100,0
 "C","Observer closes less than 1 unit (absolute)",100,18
 "C","Observer's part changes sign at a delay of -5 to 5",94,11
 "D","Both led directions cover more than 20%",81,27
 "D","Decomposition: at least 3 of 4 lead blocks with the constructed sign",89,46
-"D","Decomposition: all 4 lead blocks with the constructed sign",47,13
+"D","Decomposition: all 4 lead blocks with the constructed sign",46,13

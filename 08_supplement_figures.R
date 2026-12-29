@@ -13,7 +13,13 @@ source("02_core.R")
 draw_schema <- function(title) {
   plot(NA, xlim = c(1, N), ylim = c(1, N), xlab = "", ylab = "", main = "", xaxt = "n", yaxt = "n")
   mtext(title, 3, adj = 0, line = .7, font = 2, cex = .85)
-  mtext("Observer (time)", 1, line = .6, cex = .75); mtext("Target (time)", 2, line = .6, cex = .75)
+  # time axes; the dashed lines (largest delay searched) start at lag_window
+  at <- c(lag_window, 200, 300)
+  for (side in 1:2) {
+    axis(side, at = at, labels = FALSE, tcl = -.25, col = NA, col.ticks = "grey55")
+    axis(side, at = at, tick = FALSE, line = -.8, cex.axis = .7, las = 1, col.axis = "#333333")
+  }
+  mtext("Observer (time point)", 1, line = 1.3, cex = .75); mtext("Target (time point)", 2, line = 1.7, cex = .75, at = 150)
   # the simultaneity band, and the largest delay at which episodes are sought
   polygon(c(1, N, N, 1), c(1 - wsim, N - wsim, N + wsim, 1 + wsim), col = "#f4ecd2", border = NA)
   abline( lag_window, 1, col = "grey70", lty = 2); abline(-lag_window, 1, col = "grey70", lty = 2)
@@ -33,15 +39,15 @@ draw_schema <- function(title) {
   lab  <- function(x, y, txt, ...) text(x, y, txt, cex = .82, col = "#333333", xpd = NA, ...)
   lead <- function(x0, y0, x1, y1) { segments(x0, y0, x1, y1, col = "grey55", lwd = .6, xpd = NA)
                                      points(x1, y1, pch = 16, cex = .45, col = "grey40", xpd = NA) }
-  R <- N + 24; L <- -84
+  R <- N + 24; L <- -125
   lab(R, 352, sprintf("shaded band: within %d time points\nof the same moment (simultaneous)", wsim), adj = 0); lead(R - 4, 352, 372, 366)
   lab(R, 286, "dotted main diagonal:\nthe same moment", adj = 0);                                              lead(R - 4, 286, 292, 292)
   lab(R, 214, sprintf("episode: within the radius\nfor at least %d time points", minl), adj = 0);                            lead(R - 4, 214, 262, 216)
   lab(R, 138, "a step to the right moves only\nthe observer, a step up only the target", adj = 0);           lead(R - 4, 138, 192, 112)
   lab(R, 56,  "below the diagonal: observer later\nthan target (observer follows)", adj = 0);                 lead(R - 4, 56, 318, 262)
-  lab(L, 330, sprintf("beyond the dashed lines\n(delays over %d): not searched\nfor episodes", lag_window), adj = 1); lead(L + 4, 330, 70, 300)
-  lab(L, 196, "above the diagonal:\nobserver earlier than target\n(target follows)", adj = 1);              lead(L + 4, 196, 150, 212)
-  lab(L, 86,  "every line parallel to the\nmain diagonal is one delay", adj = 1);                              lead(L + 4, 86, 60, 15)
+  lab(L, 366, sprintf("beyond the dashed lines\n(delays over %d): not searched\nfor episodes", lag_window), adj = 1); lead(L + 4, 366, 70, 330)
+  lab(L, 268, "above the diagonal:\nobserver earlier than target\n(target follows)", adj = 1);              lead(L + 4, 268, 150, 214)
+  lab(L, 86,  sprintf("every line parallel to the\nmain diagonal is one delay\n(here %d time points)", k), adj = 1);                              lead(L + 4, 86, 60, 15)
   box(col = "grey55")
 }
 
@@ -67,7 +73,7 @@ legend("center", ncol = 4, bty = "n", cex = .95, seg.len = 2.4, lwd = c(1.6, 2.2
 close_fig("fig_S_timecourses")
 
 open_fig("fig_S_schema", 8.6, 4.6)
-par(pty = "s", mar = c(2.6, 15, 2.6, 17))
+par(pty = "s", mar = c(3, 15, 2.6, 17))
 draw_schema("How to read a cross-recurrence plot")
 close_fig("fig_S_schema")
 

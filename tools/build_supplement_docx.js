@@ -14,7 +14,11 @@ const path = require('path');
 
 const CSV = path.join(__dirname, '..', 'output', 'supp_csv') + path.sep;
 const EPS = parseFloat(fs.readFileSync(path.join(__dirname, '..', 'output', 'radius_pseudo.txt'), 'utf8')).toFixed(3);
-const REPO_URL = "[repository]";   // link to the code, as given in the Supplementary Material
+// trial letters in front of the trial names, as in Table S2
+const LETTER = { "Coupling without convergence": "A", "Coupling and convergence": "B",
+                 "Shared affect": "C", "Emotion co-sharing": "D" };
+const named = x => Object.entries(LETTER).reduce((s, [n, l]) => s.replace(n, l + "  " + n), x);
+const REPO_URL = "https://figshare.com/s/2ce790d2e4bec8e977d5";   // link to the code, as given in the Supplementary Material
 function readCsv(f) {
   const txt = fs.readFileSync(CSV + f, 'utf8').trim().split('\n');
   return txt.map(l => {
@@ -190,7 +194,7 @@ body.push(P("Approach and congruence are computed between states, not between mo
   body.push(TITLE("Table S4"));
   body.push(P("False nearest neighbors (%) by embedding dimension, at τ = 10.", { size: 20, after: 100 }));
   body.push(table(["Series", ...Array.from({length:8}, (_,i)=>`*D* = ${i+1}`)],
-    f.map(r => [r[0], ...r.slice(1).map(x => dec(x,1))]), w2, [L, ...Array(8).fill(R)]));
+    f.map(r => [named(r[0]), ...r.slice(1).map(x => dec(x,1))]), w2, [L, ...Array(8).fill(R)]));
   body.push(NOTE("Multivariate embedding of both channels jointly; Kennel criterion with *R*ₜₒₗ = 15, *A*ₜₒₗ = 2 and a Theiler window of τ time points. FNN reaches zero at *D* = 2 in every series but one (0.5% for the observer in trial C) and at *D* = 3 in all, because smoothing makes temporally adjacent points nearly identical. *D* = 3 was chosen to keep one dimension of margin: under-embedding produces false recurrences, whereas over-embedding only lowers the recurrence rate, which the fixed radius absorbs."));
 
   const s = readCsv('S5_embedding.csv').slice(1);
@@ -208,8 +212,8 @@ body.push(P("Approach and congruence are computed between states, not between mo
 
 // ===================== radius =====================
 body.push(H("Section S3. Distance matrix and recurrence radius"));
-body.push(P("The Euclidean distance between the target's state vector at time *i* and the observer's state vector at time *j* is computed for every pair of time points, yielding the distance matrix. A cross-recurrence point is registered wherever that distance falls below the recurrence radius ε; it indicates that the two occupied sufficiently similar states, at the same moment or at different ones. On the main diagonal of the matrix the two are compared at the same moment. Points below it mark moments at which the observer arrived at a state the target had occupied earlier, points above it the reverse (Figure S2). The radius was set on pseudo-dyads: pairs formed from the observer of one simulated dyad and the target of the next dyad of the same constellation, the last observer paired with the first target, so that the 300 simulated dyads of each constellation yield 300 pseudo-dyads (see Section S7). The members of a pseudo-dyad share the scripted course over time, that is, when and where each of them moves, but not the coupling, since the observer follows the moment-to-moment fluctuations of a different target. ε = " + EPS + " is the distance that these pairs undercut at 5% of all pairs of time points, over the whole distance matrix and pooled over the four constellations; 5% is a rate commonly used to fix a radius (Webber & Zbilut, 2005). Two states thus count as congruent when they are closer than two people come who go through the same occasion without responding to each other. The radius was then applied unchanged to all four trials, whose recurrence rates are 0.18%, 9.71%, 12.34% and 11.79% (Table S6).", { size: 20 }));
-figure("fig_S_schema.png", 560, 300, "Figure S2", "How a cross-recurrence plot is read. Schematic; the distance matrices of the four trials are shown in Figure 2 of the main text. As there, episodes are colored by who follows: the observer (below the main diagonal), neither (on it) or the target (above it).");
+body.push(P("The Euclidean distance between the target's state vector at time *i* and the observer's state vector at time *j* is computed for every pair of time points, yielding the distance matrix. A cross-recurrence point is registered wherever that distance falls below the recurrence radius ε; it indicates that the two occupied sufficiently similar states, at the same moment or at different ones. On the main diagonal of the matrix the two are compared at the same moment. Points below it mark moments at which the observer arrived at a state the target had occupied earlier, points above it the reverse (Figure S2). The radius was set on pseudo-dyads: pairs formed from the observer of one simulated dyad and the target of the next dyad of the same constellation, the last observer paired with the first target, so that the 300 simulated dyads of each constellation yield 300 pseudo-dyads (see Section S7). The members of a pseudo-dyad share the scripted course over time, that is, when and where each of them moves, but not the coupling, since the observer follows the moment-to-moment fluctuations of a different target. To set ε, the distances between all pairs of time points were computed for every pseudo-dyad and pooled over the 300 pseudo-dyads of all four constellations. ε = " + EPS + " is the 5th percentile of these distances, a rate commonly used to fix a radius (Webber & Zbilut, 2005). The whole distance matrix enters here; the delay window of ±90 time points applies only to the search for episodes (Section S4). Two states thus count as congruent when they are closer than two people come who go through the same occasion without responding to each other. The radius was then applied unchanged to all four trials, whose recurrence rates are 0.18%, 9.71%, 12.34% and 11.79% (Table S6).", { size: 20 }));
+figure("fig_S_schema.png", 560, 300, "Figure S2", "How a cross-recurrence plot is read. Schematic; the distance matrices of the four trials are shown in Figure 2 of the main text. Each point compares the observer’s state at one time point (horizontal axis) with the target’s state at another (vertical axis). As in Figure 2, episodes are colored by who follows: the observer (below the main diagonal), neither (on it) or the target (above it).");
 {
   const s = readCsv('S6_radius.csv').slice(1);
   const w = [1174, 1036, ...Array(4).fill(967), ...Array(4).fill(821)];
@@ -231,13 +235,13 @@ body.push(P("Isolated recurrence points indicate momentary correspondence. Susta
   const w = [2279, 1312, 622, 898, 760, 760, 760, 760, 760, 731];
   const dirname = { target: "target-led", simultaneous: "simultaneous", observer: "observer-led" };
   body.push(TITLE("Table S7"));
-  body.push(P("Recurrence episodes in each trial, by direction.", { size: 20, after: 100 }));
+  body.push(P("Recurrence episodes in each of the four reported trials (one dyad per case), by direction.", { size: 20, after: 100 }));
   body.push(table(["Trial", "Direction", "*n*", "Coverage (%)", "*M* length",
                    "*SD* length", "Max length", "*M* lag", "*M* distance", "*M* nadir"],
-    s.map(r => [r[0], dirname[r[1]], dec(r[2],0), dec(r[3],1), dec(r[4],1), dec(r[5],1),
+    s.map(r => [named(r[0]), dirname[r[1]], dec(r[2],0), dec(r[3],1), dec(r[4],1), dec(r[5],1),
                 dec(r[6],0), dec(r[7],1), dec(r[8],2), dec(r[9],2)]),
     w, [L, L, R, R, R, R, R, R, R, R]));
-  body.push(NOTE("An episode is a diagonal line of at least 20 consecutive recurrence points. Episodes with a delay above +15 are classified as target-led, below \u221215 as observer-led, and within the band as simultaneous. Coverage is the proportion of the interaction spanned by episodes of that direction and does not sum to 100 across directions, since episodes of different directions may span the same moments. Lengths and lags are in time points; *M* distance is the mean lag-corrected distance within episodes and *M* nadir the smallest distance per episode, averaged over episodes. The global recurrence rates are 0.18%, 9.71%, 12.34% and 11.79% for trials A to D. With the radius set on pseudo-dyads, episodes in the less frequent directions also occur in trials B and C, mostly on diagonals adjacent to the main structure; the coverage of the dominant direction is what distinguishes the trials (target-led in B, simultaneous in C), and how often it does so across draws is given in Table S11."));
+  body.push(NOTE("Values refer to the single dyad of each case shown in the main text; results across all 300 dyads are given in Table S11. An episode is a diagonal line of at least 20 consecutive recurrence points. Episodes with a delay above +15 are classified as target-led, below \u221215 as observer-led, and within the band as simultaneous. Coverage is the proportion of the interaction spanned by episodes of that direction and does not sum to 100 across directions, since episodes of different directions may span the same moments. Lengths and lags are in time points; *M* distance is the mean lag-corrected distance within episodes and *M* nadir the smallest distance per episode, averaged over episodes. The global recurrence rates are 0.18%, 9.71%, 12.34% and 11.79% for trials A to D. With the radius set on pseudo-dyads, episodes in the less frequent directions also occur in trials B and C, mostly on diagonals adjacent to the main structure; the coverage of the dominant direction is what distinguishes the trials (target-led in B, simultaneous in C), and how often it does so across draws is given in Table S11."));
 }
 
 // ===================== approach =====================
@@ -252,7 +256,7 @@ body.push(P("Applied along the diagonal at a delay τ, the decomposition compare
   body.push(TITLE("Table S8"));
   body.push(P("Distance closed by the observer and by the target, at the same moment.", { size: 20, after: 100 }));
   body.push(table(["Trial", "Distance, start", "Distance, end", "Closed by observer", "Closed by target", "Outside *ε* (%)"],
-    a.map(r => [r[0], dec(r[1],2), dec(r[2],2), dec(r[3],2), dec(r[4],2), dec(r[5],1)]), w, [L, R, R, R, R, R]));
+    a.map(r => [named(r[0]), dec(r[1],2), dec(r[2],2), dec(r[3],2), dec(r[4],2), dec(r[5],1)]), w, [L, R, R, R, R, R]));
   body.push(P("", { after: 60 }));
   const b = readCsv('S8_approaches_D.csv').slice(1);
   const w2 = [2200, 2500, 1340, 1340, 1180, 1079];
@@ -265,7 +269,7 @@ body.push(P("Applied along the diagonal at a delay τ, the decomposition compare
   body.push(TITLE("Table S9"));
   body.push(P("Approach across delays: distance closed by each partner when the target at *t* is compared with the observer at *t* + τ.", { size: 20, after: 100 }));
   body.push(table(["Trial", "−60", "−30", "0", "30", "60", "−60", "−30", "0", "30", "60", "Sign change", "Changes"],
-    pr.map(r => [r[0], ...r.slice(1, 11).map(x => dec(x, 1)), dec(r[11], 1), dec(r[12], 0)]),
+    pr.map(r => [named(r[0]), ...r.slice(1, 11).map(x => dec(x, 1)), dec(r[11], 1), dec(r[12], 0)]),
     w3, [L, ...Array(12).fill(R)], null,
     [{ label: "", span: 1 }, { label: "Closed by observer, at delay τ", span: 5 },
      { label: "Closed by target, at delay τ", span: 5 }, { label: "Observer’s part", span: 2 }]));

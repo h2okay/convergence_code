@@ -1,0 +1,51 @@
+
+=== real dyads, 300 draws: share of draws in which ... ===
+A  No episode at any delay                                        100%
+A  Observer closes more than 5 units                              100%
+A  Observer's part does not change sign across delays             100%
+B  At least one episode                                           100%
+B  Target-led coverage exceeds the other two                       99%
+B  Observer closes more than 5 units                               82%
+B  Observer's part changes sign at a delay of 25 to 35             93%
+C  Simultaneous coverage above 90%                                100%
+C  Observer closes less than 1 unit (absolute)                    100%
+C  Observer's part changes sign at a delay of -5 to 5              94%
+D  Both led directions cover more than 20%                         81%
+D  Decomposition: at least 3 of 4 lead blocks with the constructed sign  89%
+D  Decomposition: all 4 lead blocks with the constructed sign      46%
+
+=== pseudo dyads, 300 draws: share of draws in which ... ===
+A  No episode at any delay                                        100%
+A  Observer closes more than 5 units                              100%
+A  Observer's part does not change sign across delays             100%
+B  At least one episode                                            97%
+B  Target-led coverage exceeds the other two                       54%
+B  Observer closes more than 5 units                               27%
+B  Observer's part changes sign at a delay of 25 to 35             10%
+C  Simultaneous coverage above 90%                                  0%
+C  Observer closes less than 1 unit (absolute)                     18%
+C  Observer's part changes sign at a delay of -5 to 5              11%
+D  Both led directions cover more than 20%                         27%
+D  Decomposition: at least 3 of 4 lead blocks with the constructed sign  46%
+D  Decomposition: all 4 lead blocks with the constructed sign      13%
+
+=== medians, real | pseudo ===
+n_episodes       A    0.00 |   0.00   B  248.50 | 151.50   C  234.50 | 141.00   D  225.50 | 135.00
+cov_target       A    0.00 |   0.00   B   90.26 |  34.61   C   53.03 |  25.00   D   45.39 |  22.11
+cov_simult       A    0.00 |   0.00   B   43.29 |  23.42   C  100.00 |  23.16   D   39.74 |  21.32
+cov_observer     A    0.00 |   0.00   B   25.79 |  18.42   C   54.21 |  23.82   D   45.53 |  21.18
+closed_observer  A   11.33 |  10.80   B    7.02 |   3.16   C    0.00 |  -0.18   D    0.35 |  -0.34
+closed_target    A   -7.85 |  -7.38   B   -6.85 |  -3.70   C    0.00 |  -0.08   D    0.18 |   0.23
+crossing         A      NA |     NA   B   30.50 |  27.50   C    0.00 |  -1.50   D    7.50 |  -3.50
+
+=== delay of the sign change (main crossing), median and 5-95% over draws that have one ===
+A real    with a crossing   0%   median     NA   5-95%     NA to     NA
+A pseudo  with a crossing   0%   median     NA   5-95%     NA to     NA
+B real    with a crossing 100%   median   30.5   5-95%   26.5 to   34.5
+B pseudo  with a crossing  95%   median   27.5   5-95%  -53.0 to   80.3
+C real    with a crossing 100%   median    0.0   5-95%   -2.0 to    7.5
+C pseudo  with a crossing  96%   median   -1.5   5-95%  -60.8 to   64.5
+D real    with a crossing 100%   median    7.5   5-95%  -32.5 to   32.6
+D pseudo  with a crossing  95%   median   -3.5   5-95%  -72.2 to   75.2
+
+output/supp_csv/S11_sensitivity.csv and S11_patterns.csv written
